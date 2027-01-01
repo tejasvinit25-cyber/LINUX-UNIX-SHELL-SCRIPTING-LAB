@@ -1,0 +1,73 @@
+Practical 3
+root@ubuntu:~$ cd ~/NSECIT401P
+root@ubuntu:~/NSECIT401P$ cd Prcatical03
+bash: cd: Prcatical03: No such file or directory
+root@ubuntu:~/NSECIT401P$ cd Practical03  
+root@ubuntu:~/NSECIT401P/Practical03$ cat > employees.txt <<'EOF'
+> E101,Asha,IT,45000
+> E102,Roshan,HR,38000
+> E103,Meera,IT,52000
+> E104,Arjun,Sales,41000
+> E105,Neha,IT,48000
+> E106,Kabir,HR,39000 
+> E107,Meera,IT,52000
+> EOF
+root@ubuntu:~/NSECIT401P/Practical03$ cat employees.txt
+E101,Asha,IT,45000
+E102,Roshan,HR,38000
+E103,Meera,IT,52000
+E104,Arjun,Sales,41000
+E105,Neha,IT,48000
+E106,Kabir,HR,39000
+E107,Meera,IT,52000
+root@ubuntu:~/NSECIT401P/Practical03$ grep ',IT,' employees.txt
+E101,Asha,IT,45000
+E103,Meera,IT,52000
+E105,Neha,IT,48000
+E107,Meera,IT,52000
+root@ubuntu:~/NSECIT401P/Practical03$ cut -d',' -f2 employees.txt
+Asha
+Roshan
+Meera
+Arjun
+Neha
+Kabir
+Meera
+root@ubuntu:~/NSECIT401P/Practical03$ cut -d',' -f2,3 employees.txt
+Asha,IT
+Roshan,HR
+Meera,IT
+Arjun,Sales
+Neha,IT
+Kabir,HR
+Meera,IT
+root@ubuntu:~/NSECIT401P/Practical03$ sort -t',' -k2 employees.txt
+E104,Arjun,Sales,41000
+E101,Asha,IT,45000
+E106,Kabir,HR,39000
+E103,Meera,IT,52000
+E107,Meera,IT,52000
+E105,Neha,IT,48000
+E102,Roshan,HR,38000
+root@ubuntu:~/NSECIT401P/Practical03$ cut -d',' -f3 employees.txt | sort | uniq
+HR
+IT
+Sales
+root@ubuntu:~/NSECIT401P/Practical03$ cut -d',' -f3 employees.txt | sort | uniq -c
+      2 HR
+      4 IT
+      1 Sales
+root@ubuntu:~/NSECIT401P/Practical03$ wc -l employees.txt
+7 employees.txt
+root@ubuntu:~/NSECIT401P/Practical03$ wc -w employees.txt
+7 employees.txt
+root@ubuntu:~/NSECIT401P/Practical03$ wc -c employees.txt
+142 employees.txt
+root@ubuntu:~/NSECIT401P/Practical03$ grep ',IT,' employees.txt | cut -d',' -f2>it_employees.txt
+root@ubuntu:~/NSECIT401P/Practical03$ cat it_employess.txt
+cat: it_employess.txt: No such file or directory
+root@ubuntu:~/NSECIT401P/Practical03$ cat it_employees.txt
+Asha
+Meera
+Neha
+Meera
